@@ -7,6 +7,7 @@ const userSchema = new mongoose.Schema({
   email:        { type: String, required: true, unique: true, lowercase: true, trim: true },
   password:     { type: String, required: true, minlength: 4 },
   role:         { type: String, default: 'Sales Executive' },
+  permissions:  { type: [String], default: [] },
   branch:       { type: String, default: '' },
   team:         { type: String, default: '-' },
   avatar:       { type: String },
