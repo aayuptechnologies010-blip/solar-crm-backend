@@ -29,6 +29,10 @@ const leadSchema = new mongoose.Schema({
   hospitalZone:  { type: String, default: '' },
   tpaName:       { type: String, default: '' },
 
+  referrerName:  { type: String, default: '' },
+  referrerPhone: { type: String, default: '' },
+  rewardAmount:  { type: Number, default: 0 },
+  rewardStatus:  { type: String, enum: ['Pending', 'Paid'], default: 'Pending' },
   assignedTo:   { type: String, default: '' },
   followUpDate: { type: String, default: '' },
   notes:        [{ text: String, time: String }],

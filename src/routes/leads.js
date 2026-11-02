@@ -34,7 +34,7 @@ router.get('/', protect, async (req, res) => {
     const limitNum = limit !== undefined ? Number(limit) : 2000;
 
     let query = Lead.find(filter)
-      .select('name email phone company source status leadType assignedTo followUpDate value createdAt notes contactPerson pinCode typeOfCare hospitalZone tpaName course branch college year trainingType projectType techStack timeline')
+      .select('name email phone company source status leadType referrerName referrerPhone rewardAmount rewardStatus assignedTo followUpDate value createdAt notes contactPerson pinCode typeOfCare hospitalZone tpaName course branch college year trainingType projectType techStack timeline')
       .sort({ createdAt: -1 })
       .lean();
 

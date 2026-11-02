@@ -135,4 +135,24 @@ router.delete('/:id', protect, superAdminOnly, async (req, res) => {
   }
 });
 
+
+// PATCH /api/users/:id/permissions — update specific user permissions (Super Admin only)
+router.patch('/:id/permissions', protect, superAdminOnly, async (req, res) => {
+  try {
+    const { permissions } = req.body;
+    if (!Array.isArray(permissions)) {
+      return res.status(400).json({ message: 'Permissions array required' });
+    }
+    const user = await User.findByIdAndUpdate(
+      req.params.id,
+      { permissions },
+      { new: true }
+    ).select('-password');
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    res.json(user);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
 module.exports = router;
