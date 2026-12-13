@@ -35,6 +35,7 @@ const leadSchema = new mongoose.Schema({
   rewardStatus:  { type: String, enum: ['Pending', 'Paid'], default: 'Pending' },
   assignedTo:   { type: String, default: '' },
   followUpDate: { type: String, default: '' },
+  documents:    [{ docType: String, fileName: String, fileData: String, uploadedAt: { type: Date, default: Date.now } }],
   notes:        [{ text: String, time: String }],
   createdBy:    { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
 }, { timestamps: true });
