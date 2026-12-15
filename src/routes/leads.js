@@ -17,6 +17,11 @@ router.get('/', protect, async (req, res) => {
     // Sales Executive sirf apne leads dekhe — backend pe filter
     if (req.user.role === 'Sales Executive') {
       filter.assignedTo = req.user.name;
+    } else if (req.user.role === 'Branch Admin' && req.user.branch) {
+      filter.$or = [
+        { company: { $regex: req.user.branch, $options: 'i' } },
+        { branch: { $regex: req.user.branch, $options: 'i' } }
+      ];
     } else {
       if (status)     filter.status = status;
       if (assignedTo) filter.assignedTo = assignedTo;
