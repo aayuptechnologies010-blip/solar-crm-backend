@@ -10,11 +10,15 @@ router.post('/login', async (req, res) => {
   try {
     const email = (req.body.email || '').trim().toLowerCase();
     const password = (req.body.password || '').trim();
+    const selectedRole = (req.body.role || '').trim();
     if (!email || !password) return res.status(400).json({ message: 'Email and password required' });
 
     const user = await User.findOne({ email });
     if (!user || !(await user.comparePassword(password))) {
       return res.status(401).json({ message: 'Invalid email or password' });
+    }
+    if (selectedRole && user.role !== selectedRole) {
+      return res.status(403).json({ message: `Role mismatch! This account is registered as "${user.role}", not "${selectedRole}".` });
     }
     if (user.status === 'Inactive') {
       return res.status(403).json({ message: 'Account is inactive. Contact admin.' });

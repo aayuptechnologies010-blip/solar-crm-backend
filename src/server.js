@@ -194,6 +194,7 @@ app.use(
 );
 
 app.use("/api/leads", require("./routes/leads"));
+app.use("/api/wallets", require("./routes/wallets"));
 app.use("/api/followups", require("./routes/followups"));
 app.use("/api/activities", require("./routes/activities"));
 app.use("/api/invoices", require("./routes/invoices"));
