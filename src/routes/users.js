@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const User = require('../models/User');
 const Lead = require('../models/Lead');
+const { SolarOrder } = require('../models/Solar');
 const { protect, adminOnly, superAdminOnly } = require('../middleware/auth');
 
 // GET /api/users — all users with lead stats (admin+)

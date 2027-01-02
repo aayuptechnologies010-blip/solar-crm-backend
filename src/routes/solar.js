@@ -437,7 +437,11 @@ router.patch('/surveys/:id', protect, async (req, res) => {
 // ========================
 router.get('/orders', protect, async (req, res) => {
   try {
-    const orders = await SolarOrder.find().sort({ createdAt: -1 });
+    const filter = {};
+    if (req.user.role === 'Sales Executive') {
+      filter.$or = [{ createdById: String(req.user._id) }, { createdBy: req.user.name }];
+    }
+    const orders = await SolarOrder.find(filter).sort({ createdAt: -1 });
     res.json(orders);
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -448,7 +452,12 @@ router.post('/orders', protect, async (req, res) => {
   try {
     const count = await SolarOrder.countDocuments();
     const orderId = req.body.orderId || `ORD-2026-${String(count + 41).padStart(4, '0')}`;
-    const order = await SolarOrder.create({ ...req.body, orderId });
+    const order = await SolarOrder.create({
+      ...req.body,
+      orderId,
+      createdBy: req.user.name,
+      createdById: String(req.user._id)
+    });
     res.status(201).json(order);
   } catch (err) {
     res.status(400).json({ message: err.message });
